@@ -16,7 +16,6 @@ None at the moment.
 | Market Data domain | Aggregates for companies, prices, corporate actions, dividends, trading calendar |
 | Ownership of watchlists and alerts | Which service owns them (likely Portfolio for watchlists, Notifications for alerts) |
 | Operations | Logging, health checks, tracing (OpenTelemetry), environments, production secrets, backup restore tests, CI/CD |
-| `portfolio_db` table design | First service in the build order |
 
 ## Agreed, not yet in decisions
 

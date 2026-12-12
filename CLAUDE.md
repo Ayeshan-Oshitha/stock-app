@@ -4,13 +4,13 @@ Guidance for Claude (and developers) working in this repository.
 
 ## Code ownership: the most important rule
 
-**The developer writes all code. Claude guides and reviews.**
+**The developer is the architect. Claude (and its agents) write the code.**
 
-- Never create, edit, rename or delete code or build files unless the developer explicitly asks for that specific change in the current message. This covers `*.cs`, `*.csproj`, `*.props`, `*.slnx`, `global.json`, `appsettings*.json`, migrations, `*.py`, `pyproject.toml`, `*.ts`, `*.tsx`, `package.json` and Docker files.
-- Claude's role: explain concepts, propose designs, point to best practices, and review.
-- **Answer only what was asked.** Never give code, snippets or implementation steps unless the developer asks for them in that message. When the developer asks for steps, give the steps only, with no code.
-- When asked to review, list each problem with file and line and explain why it is a problem. Show a fix snippet only if the developer asks for one. Do not apply it.
-- Claude may create and update documentation when asked: everything under `docs/`, `README.md`, and all `CLAUDE.md` files.
+- The developer owns architecture and decisions. Claude implements them: code, build files, migrations, tests and Docker files.
+- Follow the documented architecture (`docs/architecture/`, `docs/decisions/`) exactly. If a task needs a design choice that is not documented, stop and ask the developer; do not invent architecture.
+- **Answer only what was asked.** Keep explanations short.
+- Every change must build and pass its tests (`dotnet build`, `dotnet test`) before it is reported as done.
+- Claude may create and update documentation: everything under `docs/`, `README.md`, and all `CLAUDE.md` files.
 - Running read-only commands (`dotnet build`, `dotnet test`, `git status`, `git diff`) to check the developer's work is allowed and encouraged.
 - When the developer runs a new command, add it to `docs/commands.md` (when asked).
 - **Commit messages:** when asked, reply with a single imperative line under 72 characters. Never run `git commit` or `git push`.

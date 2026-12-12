@@ -217,6 +217,6 @@ Unique: (`sell_id`, `buy_id`). Index: `buy_id` (to find sells from a lot). The s
 
 Because lot balance is always calculated, adding `lot_adjustments` later needs no change to existing tables.
 
-## Open questions
+## Deleting a portfolio
 
-1. Deleting a portfolio: allow it only when it has no transactions, otherwise archive?
+A portfolio with no transactions can be deleted. Once it has transactions it can only be archived: `archived_at` is set and the portfolio becomes read-only.
